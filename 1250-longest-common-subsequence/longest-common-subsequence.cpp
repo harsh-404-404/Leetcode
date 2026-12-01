@@ -1,6 +1,7 @@
 class Solution {
 public:
     int longestCommonSubsequence(string text1, string text2) {
+        if(text2.size() > text1.size()) std::swap(text1,text2);
         int m = text1.size();
         int n = text2.size();
 
