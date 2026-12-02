@@ -1,3 +1,10 @@
+static const int fast_io = []() {
+    std::ios_base::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+    std::cout.tie(nullptr);
+    return 0;
+}();
+
 class Solution {
 public:
     int longestCommonSubsequence(string text1, string text2) {
