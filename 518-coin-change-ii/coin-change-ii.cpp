@@ -4,20 +4,13 @@ public:
         int mem[5001][301] {};
         for (int i = 0; i < 5001; ++i) for(int j = 0; j < 301; ++j) mem[i][j] = -1;
         for(int i = 0; i < 301; ++i) mem[0][i] = 1;
-        std::sort(coins.begin(), coins.end());
 
-        auto solve = [&](this auto& self, int make, int start_at) ->int {
+        auto solve = [&](this auto& self, int make, int i) ->int {
             if(make == 0) return 1;
-            if(mem[make][start_at] != -1) return mem[make][start_at];
+            if(i == coins.size() || make < 0) return 0;
+            if(mem[make][i] != -1) return mem[make][i];
             
-            int ways_to_make = 0;
-            for(int i = start_at; i < coins.size() && coins[i] <= make; ++i){
-                int new_make = make - coins[i];
-                if(mem[new_make][i] == -1) mem[new_make][i] = self(new_make, i);
-                ways_to_make += mem[new_make][i];
-            }
-            mem[make][start_at] = ways_to_make;
-            return ways_to_make;
+            return mem[make][i] = self(make - coins[i], i) + self(make,i+1);
         };
 
         solve(amount,0);
