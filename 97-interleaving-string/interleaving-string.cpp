@@ -1,3 +1,10 @@
+static const int fast_io = []() {
+    std::ios_base::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+    return 0;
+}();
+
+
 class Solution {
 public:
     bool isInterleave(string s1, string s2, string s3) {
