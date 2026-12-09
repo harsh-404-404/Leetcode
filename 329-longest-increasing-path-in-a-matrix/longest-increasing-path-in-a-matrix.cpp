@@ -6,7 +6,7 @@ public:
         int map[201][201] {};
         int m = matrix.size();
         int n = matrix[0].size();
-        int max = 0;
+        int ans = 0; 
 
         for(int i = 0; i < m; ++i) for(int j = 0; j < n; ++j) map[i][j] = -1;
         
@@ -22,18 +22,16 @@ public:
                     curr = std::max(curr, self(nr,nc) + 1);
                 } 
             }
-            max = std::max(curr, max);
+            ans = std::max(ans, curr);
             return curr;
         };
 
         for(int i = 0; i < m; ++i){
             for(int j = 0; j < n; ++j){
-                if(map[i][j] == -1){
-                    map[i][j] = dfs(i,j);
-                }
+                dfs(i,j);
             }
         }
-        return max;
+        return ans;
 
     }
 };
