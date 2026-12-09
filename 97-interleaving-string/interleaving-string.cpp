@@ -21,7 +21,7 @@ public:
                     else return dp[op1][op2] = false;
                 }else if(s1[p1] != s3[p3] || s2[p2] != s3[p3]) return dp[op1][op2] = false;
                 else{
-                    return (dp[p1+1][p2] = self(p1+1, p2)) || (dp[p1][p2+1] = self(p1, p2+1));
+                    return dp[op1][op2] = (dp[p1+1][p2] = self(p1+1, p2)) || (dp[p1][p2+1] = self(p1, p2+1));
                 }
             }
             if(p3 == ss3) return true;
