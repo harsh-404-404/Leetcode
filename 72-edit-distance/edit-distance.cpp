@@ -4,9 +4,9 @@ public:
         int w1s = word1.size(), w2s = word2.size();
 
         // 1. Uninitialized 2-byte array 
-        int16_t mem[500][500];
+        int mem[500][500];
         for (int i = 0; i < w1s; ++i) {
-            memset(mem[i], -1, w2s * sizeof(int16_t));
+            memset(mem[i], -1, w2s * sizeof(int));
         }
 
         auto solve = [&](this auto& self, int i, int j) -> int {
