@@ -1,9 +1,13 @@
 class Solution {
 public:
     int maxCoins(vector<int>& old_nums) {
-        std::vector<int> nums (old_nums.size() + 2, 1);
-        std::copy(old_nums.begin(), old_nums.end(), nums.begin() + 1);
-
+        std::vector<int> nums;
+        nums.reserve(old_nums.size() + 2);
+        nums.push_back(1);
+        for (int x : old_nums) {
+            if (x > 0) nums.push_back(x); // 0s never increase total coins
+        }
+        nums.push_back(1);
         std::vector<std::vector<int>> mem (nums.size(), std::vector<int>(nums.size(), -1));
     
         auto dfs = [&](this auto& self, int L, int R)->int{
